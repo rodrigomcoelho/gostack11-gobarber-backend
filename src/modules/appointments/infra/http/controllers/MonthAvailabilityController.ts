@@ -6,7 +6,7 @@ class MonthAvailabilityController {
   public async index(req: Request, res: Response): Promise<Response> {
     const { month, year } = req.query;
 
-    const { providerId } = req.params;
+    const providerId = String(req.params.providerId);
 
     const service = container.resolve(ListProviderMonthAvailabilityService);
 

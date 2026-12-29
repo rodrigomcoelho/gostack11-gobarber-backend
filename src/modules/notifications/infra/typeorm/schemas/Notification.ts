@@ -1,16 +1,16 @@
 import {
   Entity,
-  ObjectID,
   ObjectIdColumn,
   Column,
   CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { ObjectId } from 'mongodb';
 
 @Entity('notifications')
 class Notification {
   @ObjectIdColumn()
-  id: ObjectID;
+  id: ObjectId;
 
   @Column()
   content: string;

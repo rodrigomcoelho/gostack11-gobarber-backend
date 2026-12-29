@@ -25,13 +25,12 @@ class ListMonthAvailabilityService {
     month,
     year,
   }: IRequest): Promise<IResponse> {
-    const appointments = await this.appointmentsRepository.findAllInMonthFromProvider(
-      {
+    const appointments =
+      await this.appointmentsRepository.findAllInMonthFromProvider({
         providerId,
         month,
         year,
-      },
-    );
+      });
 
     const daysInMonth = getDaysInMonth(new Date(year, month - 1));
 

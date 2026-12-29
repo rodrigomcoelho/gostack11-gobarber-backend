@@ -1,13 +1,10 @@
 import { Request, Response, NextFunction } from 'express';
 import { RateLimiterRedis } from 'rate-limiter-flexible';
-import redis from 'redis';
+import Redis from 'ioredis';
+import cacheConfig from '@config/cache';
 import AppError from '@shared/errors/AppError';
 
-const redisClient = redis.createClient({
-  port: Number(process.env.REDIS_PORT),
-  host: process.env.REDIS_HOST,
-  password: process.env.REDIS_PASS || undefined,
-});
+const redisClient = new Redis(cacheConfig.config.redis);
 
 const limiter = new RateLimiterRedis({
   keyPrefix: 'rateLimt',
@@ -22,9 +19,9 @@ const rateLimiter = async (
   next: NextFunction,
 ): Promise<void> => {
   try {
-    await limiter.consume(request.ip);
+    await limiter.consume(String(request.ip));
     return next();
-  } catch (error) {
+  } catch {
     throw new AppError('Too many request', 429);
   }
 };

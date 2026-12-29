@@ -24,14 +24,13 @@ class ListProviderDayAvailabilityService {
     month,
     day,
   }: IRequest): Promise<IResponse> {
-    const appointments = await this.appointmentsRepository.findAllInDayFromProvider(
-      {
+    const appointments =
+      await this.appointmentsRepository.findAllInDayFromProvider({
         providerId,
         year,
         month,
         day,
-      },
-    );
+      });
 
     const hourStart = 8;
     const eachHourArray = Array.from(

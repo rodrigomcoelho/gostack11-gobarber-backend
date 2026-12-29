@@ -5,7 +5,7 @@ import ListProviderDayAvailabilityService from '@modules/appointments/services/L
 class DayAvailabilityController {
   public async index(req: Request, res: Response): Promise<Response> {
     const { month, year, day } = req.query;
-    const { providerId } = req.params;
+    const providerId = String(req.params.providerId);
 
     const service = container.resolve(ListProviderDayAvailabilityService);
 

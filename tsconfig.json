@@ -1,21 +1,22 @@
 {
   "compilerOptions": {
-    "target": "es5",
+    "target": "es2021",
     "module": "commonjs",
     "rootDir": "./src",
     "outDir": "./dist",
+    "types": ["node", "jest"],
     "strict": true,
     "strictPropertyInitialization": false,
-    "baseUrl": "./src",
     "allowJs": true,
     "paths": {
-      "@modules/*":["modules/*"],
-      "@config/*":["config/*"],
-      "@shared/*":["shared/*"]
+      "@modules/*":["./src/modules/*"],
+      "@config/*":["./src/config/*"],
+      "@shared/*":["./src/shared/*"]
     },
     "esModuleInterop": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "forceConsistentCasingInFileNames": true
-  }
+  },
+  "include": ["src"]
 }

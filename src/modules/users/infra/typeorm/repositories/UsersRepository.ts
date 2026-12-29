@@ -1,4 +1,5 @@
-import { getRepository, Repository, Not } from 'typeorm';
+import { Repository, Not } from 'typeorm';
+import dataSource from '@shared/infra/typeorm/dataSource';
 
 import IUserRepository from '@modules/users/repositories/IUsersRepository';
 import User from '@modules/users/infra/typeorm/entities/User';
@@ -10,17 +11,17 @@ class UsersRepository implements IUserRepository {
   private ormRepository: Repository<User>;
 
   constructor() {
-    this.ormRepository = getRepository(User);
+    this.ormRepository = dataSource.getRepository(User);
   }
 
   public async findById(id: string): Promise<User | undefined> {
-    const user = await this.ormRepository.findOne(id);
-    return user;
+    const user = await this.ormRepository.findOneBy({ id });
+    return user ?? undefined;
   }
 
   public async findByEmail(email: string): Promise<User | undefined> {
     const user = await this.ormRepository.findOne({ where: { email } });
-    return user;
+    return user ?? undefined;
   }
 
   public async create({
@@ -39,9 +40,7 @@ class UsersRepository implements IUserRepository {
 
   public async findAllProviders(dataIn: IFindAllProvidersDTO): Promise<User[]> {
     const { exceptUserId } = dataIn;
-    let where = {};
-
-    where = exceptUserId ? { where: { id: Not(exceptUserId) } } : {};
+    const where = exceptUserId ? { where: { id: Not(exceptUserId) } } : {};
 
     const users = await this.ormRepository.find(where);
 

@@ -1,3 +1,5 @@
-import { createConnections } from 'typeorm';
+import dataSource from './dataSource';
+import mongoDataSource from './mongoDataSource';
 
-createConnections();
+dataSource.initialize();
+mongoDataSource.initialize();

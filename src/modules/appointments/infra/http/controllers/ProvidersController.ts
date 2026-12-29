@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { container } from 'tsyringe';
 import ListProvidersService from '@modules/appointments/services/ListProvidersService';
-import { classToClass } from 'class-transformer';
+import { instanceToInstance } from 'class-transformer';
 
 class ProvidersController {
   public async index(req: Request, res: Response): Promise<Response> {
@@ -11,7 +11,7 @@ class ProvidersController {
 
     const providers = await listProviders.execute({ userId });
 
-    return res.json(classToClass(providers));
+    return res.json(instanceToInstance(providers));
   }
 }
 

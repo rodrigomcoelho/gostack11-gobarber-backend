@@ -1,5 +1,5 @@
 import { injectable, inject } from 'tsyringe';
-import { classToClass } from 'class-transformer';
+import { instanceToInstance } from 'class-transformer';
 
 import IUsersRepository from '@modules/users/repositories/IUsersRepository';
 import User from '@modules/users/infra/typeorm/entities/User';
@@ -29,7 +29,7 @@ class ListProvidersService {
       exceptUserId: userId,
     });
 
-    await this.cacheProvider.save(cacheKey, classToClass(users));
+    await this.cacheProvider.save(cacheKey, instanceToInstance(users));
 
     return users;
   }

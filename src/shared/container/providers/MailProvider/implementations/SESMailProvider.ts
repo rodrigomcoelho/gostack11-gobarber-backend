@@ -1,7 +1,7 @@
 import { inject, injectable } from 'tsyringe';
 import { createTransport, Transporter } from 'nodemailer';
 import mailConfig from '@config/mail';
-import aws from 'aws-sdk';
+import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2';
 
 import IMailProvider from '../models/IMailProvider';
 import ISendMailDTO from '../dtos/ISendMailDTO';
@@ -16,7 +16,7 @@ class SESMailProvider implements IMailProvider {
     private mailTemplateProvider: IMailTemplateProvider,
   ) {
     this.client = createTransport({
-      SES: new aws.SES({ apiVersion: '2010-12-01' }),
+      SES: { sesClient: new SESv2Client(), SendEmailCommand },
     });
   }
 

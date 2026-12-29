@@ -2,7 +2,7 @@ import IUserRepository from '@modules/users/repositories/IUsersRepository';
 import User from '@modules/users/infra/typeorm/entities/User';
 
 import ICreateUserDTO from '@modules/users/dtos/ICreateUserDTO';
-import { uuid } from 'uuidv4';
+import { randomUUID } from 'crypto';
 import IFindAllProvidersDTO from '@modules/users/dtos/IFindAllProvidersDTO';
 
 class FakeUsersRepository implements IUserRepository {
@@ -20,7 +20,7 @@ class FakeUsersRepository implements IUserRepository {
 
   public async create(userData: ICreateUserDTO): Promise<User> {
     const user = new User();
-    Object.assign(user, { id: uuid(), ...userData });
+    Object.assign(user, { id: randomUUID(), ...userData });
     this.users.push(user);
     return user;
   }
