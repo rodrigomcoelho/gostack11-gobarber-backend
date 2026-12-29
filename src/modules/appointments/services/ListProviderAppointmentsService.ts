@@ -1,5 +1,5 @@
 import { injectable, inject } from 'tsyringe';
-import { classToClass } from 'class-transformer';
+import { instanceToInstance } from 'class-transformer';
 
 import ICacheProvider from '@shared/container/providers/CacheProvider/models/ICacheProvider';
 import IAppointmentsRepository from '../repositories/IAppointmentsRepository';
@@ -27,9 +27,8 @@ class ListProviderAppointmentsService {
 
     const cacheKey = `providerAppointments:${providerId}:${year}-${month}-${day}`;
 
-    let appointments = await this.cacheProvider.recover<Appointment[]>(
-      cacheKey,
-    );
+    let appointments =
+      await this.cacheProvider.recover<Appointment[]>(cacheKey);
 
     if (appointments) return appointments;
 
@@ -40,7 +39,7 @@ class ListProviderAppointmentsService {
       day,
     });
 
-    await this.cacheProvider.save(cacheKey, classToClass(appointments));
+    await this.cacheProvider.save(cacheKey, instanceToInstance(appointments));
 
     return appointments;
   }

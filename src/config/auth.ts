@@ -1,7 +1,9 @@
+import { SignOptions } from 'jsonwebtoken';
+
 interface IAuthConfig {
   jwt: {
     secret: string;
-    expiresIn: string;
+    expiresIn: SignOptions['expiresIn'];
   };
 }
 

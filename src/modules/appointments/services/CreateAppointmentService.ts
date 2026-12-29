@@ -42,10 +42,11 @@ class CreateAppointmentService {
     if (getHours(appointmentDate) < 8 || getHours(appointmentDate) > 17)
       throw new AppError('Appointments are only allowed between 8h and 17h');
 
-    const findAppointmentInTheSameDate = await this.appointmentRespository.findByDate(
-      appointmentDate,
-      provider_id,
-    );
+    const findAppointmentInTheSameDate =
+      await this.appointmentRespository.findByDate(
+        appointmentDate,
+        provider_id,
+      );
 
     if (findAppointmentInTheSameDate)
       throw new AppError('Time is already booked');

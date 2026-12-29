@@ -1,4 +1,4 @@
-import { uuid } from 'uuidv4';
+import { randomUUID } from 'crypto';
 
 import UserToken from '@modules/users/infra/typeorm/entities/UserToken';
 import IUserTokensRepository from '../IUserTokensRepository';
@@ -10,8 +10,8 @@ class FakeUsersTokenRepository implements IUserTokensRepository {
     const userToken = new UserToken();
 
     Object.assign(userToken, {
-      id: uuid(),
-      token: uuid(),
+      id: randomUUID(),
+      token: randomUUID(),
       user_id,
       created_at: new Date(),
       updated_at: new Date(),

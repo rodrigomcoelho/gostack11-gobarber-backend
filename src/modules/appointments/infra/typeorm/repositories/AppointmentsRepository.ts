@@ -1,4 +1,5 @@
-import { getRepository, Repository, Raw } from 'typeorm';
+import { Repository, Raw } from 'typeorm';
+import dataSource from '@shared/infra/typeorm/dataSource';
 
 import IAppointmentRepository from '@modules/appointments/repositories/IAppointmentsRepository';
 import Appointment from '@modules/appointments/infra/typeorm/entities/Appointment';
@@ -11,7 +12,7 @@ class AppointmentsRepository implements IAppointmentRepository {
   private ormRepository: Repository<Appointment>;
 
   constructor() {
-    this.ormRepository = getRepository(Appointment);
+    this.ormRepository = dataSource.getRepository(Appointment);
   }
 
   public async findByDate(
@@ -22,7 +23,7 @@ class AppointmentsRepository implements IAppointmentRepository {
       where: { date, provider_id },
     });
 
-    return foundAppointment;
+    return foundAppointment ?? undefined;
   }
 
   public async create({
@@ -74,7 +75,7 @@ class AppointmentsRepository implements IAppointmentRepository {
             `to_char(${fieldName}, 'DD-MM-YYYY') = '${parsedDay}-${parsedMonth}-${year}'`,
         ),
       },
-      relations: ['user'],
+      relations: { user: true },
     });
 
     return appointments;

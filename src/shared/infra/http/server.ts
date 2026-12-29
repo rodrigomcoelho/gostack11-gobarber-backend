@@ -4,7 +4,6 @@ import 'dotenv/config';
 import express, { Response, Request, NextFunction } from 'express';
 import cors from 'cors';
 import { errors } from 'celebrate';
-import 'express-async-errors';
 
 import uploadConfig from '@config/upload';
 import AppError from '@shared/errors/AppError';
@@ -18,6 +17,11 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+// Express 5 leaves req.body undefined when there is no body to parse
+app.use((request, _, next) => {
+  request.body ??= {};
+  next();
+});
 app.use('/files', express.static(uploadConfig.uploadsFolder));
 app.use(rateLimiter);
 
